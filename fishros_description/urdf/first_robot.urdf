@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<robot name="first_robot">
+    <!-- 机器人身体部分 -->
+    <link name="base_link">
+        <!-- 部件外观  -->
+        <visual>
+            <!-- 沿自己几何中心的偏移旋转量 -->
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <!-- 形状 -->
+            <geometry>
+                <cylinder radius="0.10" length="0.12"/>
+            </geometry>
+            <material name="white">
+                <color rgba="1.0 1.0 1.0 0.5"/>
+            </material>
+        </visual>
+    </link>
+    <!-- 惯性测量传感器imu -->
+    <link name="imu_link">
+        <!-- 部件外观  -->
+        <visual>
+            <!-- 沿自己几何中心的偏移旋转量 -->
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.03"/>
+            <!-- 形状 -->
+            <geometry>
+                <box size="0.02 0.02 0.02"/>
+            </geometry>
+            <material name="black">
+                <color rgba="0.0 0.0 0.0 0.5"/>
+            </material>
+        </visual>
+    </link>
+
+    <joint name="imu_joint" type="fixed">
+        <origin xyz="0.0 0.0 0.03" rpy="0.0 0.0 0.0"/>
+        <parent link="base_link"/>
+        <child link="imu_link"/>
+    </joint>
+</robot>
